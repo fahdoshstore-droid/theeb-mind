@@ -1,0 +1,156 @@
+--- a/backend/vision_core/graph.py	2026-11-23 02:08:11.849175360 +0000
++++ b/backend/vision_core/graph.py	2026-11-23 02:08:11.850993594 +0000
+@@ -12,7 +12,7 @@
+ DO NOT implement full graph database yet.
+ """
+ 
+-from typing import List, Dict, Optional
++from typing import List, Dict, Optional, Sequence, Tuple
+ from dataclasses import dataclass, field
+ import math
+ 
+@@ -23,9 +23,11 @@
+     track_id: int
+     team: Optional[int] = None
+     frames_visible: int = 0
+-    total_distance_meters: float = 0.0
+-    avg_speed_mps: float = 0.0
+-    max_speed_mps: float = 0.0
++    # None = not measurable (no validated pitch calibration). Never a guessed value.
++    total_distance_meters: Optional[float] = None
++    avg_speed_mps: Optional[float] = None
++    max_speed_mps: Optional[float] = None
++    metric_source: str = "uncalibrated"   # "homography" when metres come from match_calibrations
+     positional_history: list = field(default_factory=list)    # [{frame, x, y, timestamp}]
+     movement_vectors: list = field(default_factory=list)       # [{frame, vx, vy, speed}]
+     tactical_zones: list = field(default_factory=list)         # [{zone, time_spent_pct}]
+@@ -33,15 +35,20 @@
+     first_seen_frame: Optional[int] = None
+     last_seen_frame: Optional[int] = None
+ 
+-    def to_dict(self) -> dict:
++    def to_dict(self, history_limit: Optional[int] = None) -> dict:
++        def r(v: Optional[float]) -> Optional[float]:
++            return None if v is None else round(v, 2)
++        history = self.positional_history if history_limit is None else self.positional_history[-history_limit:]
+         return {
+             "track_id": self.track_id,
+             "team": self.team,
+             "frames_visible": self.frames_visible,
+-            "total_distance_meters": round(self.total_distance_meters, 2),
+-            "avg_speed_mps": round(self.avg_speed_mps, 2),
+-            "max_speed_mps": round(self.max_speed_mps, 2),
+-            "positional_history": self.positional_history[-50:],  # Last 50 positions
++            "total_distance_meters": r(self.total_distance_meters),
++            "avg_speed_mps": r(self.avg_speed_mps),
++            "max_speed_mps": r(self.max_speed_mps),
++            "metric_source": self.metric_source,
++            # Full history by default (was hard-cut to the last 50 samples).
++            "positional_history": history,
+             "movement_vectors": self.movement_vectors[-20:],       # Last 20 vectors
+             "tactical_zones": self.tactical_zones,
+             "event_associations": self.event_associations[-30:],    # Last 30 events
+@@ -105,13 +112,43 @@
+     Does NOT implement graph database — only structured output.
+     """
+ 
+-    def __init__(self, frame_width: int = 1920, frame_height: int = 1080):
++    def __init__(
++        self,
++        frame_width: int = 1920,
++        frame_height: int = 1080,
++        homography: Optional[Sequence[Sequence[float]]] = None,
++    ):
++        """
++        homography: 3x3 matrix from match_calibrations (validated rows only).
++        It maps NORMALISED image coords (x/frame_width, y/frame_height, 0..1)
++        to pitch metres from the centre spot (x in ±52.5, y in ±34), the same
++        convention as the browser PitchCalibrator and PitchLandmarks.
++        Without it, distances/speeds are reported as None, not estimated.
++        """
+         self.frame_width = frame_width
+         self.frame_height = frame_height
++        if homography is not None:
++            if len(homography) != 3 or any(len(row) != 3 for row in homography):
++                raise ValueError("homography must be a 3x3 matrix")
++        self.homography = homography
+         self.player_nodes: Dict[int, PlayerNode] = {}
+         self.event_nodes: List[EventNode] = []
+         self._zone_time: Dict[int, Dict[str, int]] = {}  # track_id -> {zone: frame_count}
+ 
++    def _to_pitch(self, cx: float, cy: float) -> Optional[Tuple[float, float]]:
++        """Pixel centre -> pitch metres. Pixels are normalised FIRST because the
++        stored matrix was solved on normalised coordinates."""
++        if self.homography is None:
++            return None
++        u = cx / self.frame_width
++        v = cy / self.frame_height
++        h = self.homography
++        w = h[2][0] * u + h[2][1] * v + h[2][2]
++        if abs(w) < 1e-12:
++            return None
++        return ((h[0][0] * u + h[0][1] * v + h[0][2]) / w,
++                (h[1][0] * u + h[1][1] * v + h[1][2]) / w)
++
+     def build_from_tracker(self, tracks: dict, fps: float):
+         """Build player nodes from SportsTracker tracks.
+ 
+@@ -143,6 +180,10 @@
+                     "y": round(y_norm, 4),
+                     "timestamp": round(pos["frame"] / fps, 3) if fps > 0 else pos["frame"],
+                 }
++                pitch = self._to_pitch(cx, cy)
++                if pitch is not None:
++                    entry["pitch_x_m"] = round(pitch[0], 2)
++                    entry["pitch_y_m"] = round(pitch[1], 2)
+                 node.positional_history.append(entry)
+ 
+                 # Tactical zone classification
+@@ -158,21 +199,33 @@
+                     "speed": vel["speed"],
+                 })
+ 
+-            # Speed summary
+-            if track.velocities:
+-                speeds = [v["speed"] for v in track.velocities]
+-                node.avg_speed_mps = sum(speeds) / len(speeds)
+-                node.max_speed_mps = max(speeds)
+-
+-            # Distance
+-            if track.positions and len(track.positions) > 1:
++            # Distance and speed — only in pitch metres via the calibration.
++            # The old code divided pixel distance by a fixed 100 px/m, which
++            # under-reported a 30 m run as ~0.68 m on broadcast footage.
++            node.total_distance_meters = None
++            node.avg_speed_mps = None
++            node.max_speed_mps = None
++            node.metric_source = "uncalibrated"
++            if self.homography is not None and len(track.positions) > 1 and fps > 0:
++                pts = []
++                for pos in track.positions:
++                    p = self._to_pitch(*pos["center"])
++                    if p is not None:
++                        pts.append((pos["frame"], p))
+                 total_dist = 0.0
+-                for i in range(1, len(track.positions)):
+-                    prev = track.positions[i-1]["center"]
+-                    curr = track.positions[i]["center"]
+-                    dist_px = math.sqrt((curr[0]-prev[0])**2 + (curr[1]-prev[1])**2)
+-                    total_dist += dist_px / 100.0  # Using ppm=100 as default
+-                node.total_distance_meters = round(total_dist, 2)
++                seg_speeds = []
++                for (f0, p0), (f1, p1) in zip(pts, pts[1:]):
++                    d = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
++                    dt = (f1 - f0) / fps
++                    total_dist += d
++                    if dt > 0:
++                        seg_speeds.append(d / dt)
++                if len(pts) > 1:
++                    node.total_distance_meters = total_dist
++                    node.metric_source = "homography"
++                    if seg_speeds:
++                        node.avg_speed_mps = sum(seg_speeds) / len(seg_speeds)
++                        node.max_speed_mps = max(seg_speeds)
+ 
+         # Convert zone time to percentages
+         for tid, zones in self._zone_time.items():

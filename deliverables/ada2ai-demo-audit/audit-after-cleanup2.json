@@ -1,0 +1,85 @@
+[
+ {
+  "role": "scout",
+  "route": "/scout",
+  "url": "/scout",
+  "h": [
+   "اكتشف المواهب بذكاء اصطناعي متقدم"
+  ],
+  "bad": [],
+  "latin": [
+   "Ahmed",
+   "midfielder"
+  ],
+  "len": 937,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/rankings",
+  "url": "/rankings",
+  "h": [
+   "ترتيب أفضل المواهب"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 702,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/organizations",
+  "url": "/organizations",
+  "h": [
+   "إدارة المنشآت الرياضية",
+   "المنشآت المسجلة"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 651,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/player/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "url": "/player/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "h": [
+   "OMA"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 557,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/coach",
+  "url": "/coach",
+  "h": [
+   "إدارة فريقك باحترافية عالية"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1082,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/organizations",
+  "url": "/organizations",
+  "h": [
+   "إدارة المنشآت الرياضية",
+   "المنشآت المسجلة"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 651,
+  "cinema": true,
+  "errs": []
+ }
+]

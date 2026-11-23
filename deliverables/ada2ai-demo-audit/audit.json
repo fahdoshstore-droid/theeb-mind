@@ -1,0 +1,467 @@
+[
+ {
+  "role": "public",
+  "route": "/",
+  "url": "/",
+  "h": [
+   "نبني المواهب بالذكاء الاصطناعي",
+   "حلول متكاملة للعالم الرياضي"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 2828,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "public",
+  "route": "/login",
+  "url": "/login",
+  "h": [
+   "تسجيل الدخول"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 702,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "public",
+  "route": "/privacy",
+  "url": "/privacy",
+  "h": [
+   "سياسة الخصوصية",
+   "ما نجمعه"
+  ],
+  "bad": [],
+  "latin": [
+   "privacy"
+  ],
+  "len": 858,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "public",
+  "route": "/does-not-exist",
+  "url": "/does-not-exist",
+  "h": [
+   "الصفحة غير موجودة"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 545,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "public",
+  "route": "/coach",
+  "url": "/login",
+  "h": [
+   "تسجيل الدخول"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 702,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "public",
+  "route": "/scout",
+  "url": "/login",
+  "h": [
+   "تسجيل الدخول"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 702,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/welcome",
+  "url": "/welcome",
+  "h": [
+   "مرحباً بك يا مدرب!"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 723,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/coach",
+  "url": "/coach",
+  "h": [
+   "إدارة فريقك باحترافية عالية"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1173,
+  "cinema": true,
+  "errs": [
+   "500 /api/matches"
+  ]
+ },
+ {
+  "role": "coach",
+  "route": "/coach/workspace",
+  "url": "/coach/workspace",
+  "h": [
+   "مساحة العمل",
+   "تشكيل الفريق"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1469,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/coach/match-analysis",
+  "url": "/coach/match-analysis",
+  "h": [
+   "تحليل المباراة",
+   "التقارير المحفوظة"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1513,
+  "cinema": true,
+  "errs": [
+   "500 /api/matches"
+  ]
+ },
+ {
+  "role": "coach",
+  "route": "/coach/match-intelligence",
+  "url": "/coach/match-analysis",
+  "h": [
+   "تحليل المباراة",
+   "التقارير المحفوظة"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1513,
+  "cinema": true,
+  "errs": [
+   "500 /api/matches"
+  ]
+ },
+ {
+  "role": "coach",
+  "route": "/coach/evaluate/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "url": "/coach/evaluate/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "h": [
+   "OMA",
+   "تقييم المدرب"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1723,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/match-report",
+  "url": "/match-report",
+  "h": [
+   "تقرير المباراة",
+   "فريقي"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1778,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/video-analysis",
+  "url": "/video-analysis",
+  "h": [
+   "تحليلات الفيديو",
+   "لا توجد تحليلات بعد"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 629,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/player-analysis",
+  "url": "/player-analysis",
+  "h": [
+   "تحليل شامل للاعب",
+   "OMA"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 735,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/rankings",
+  "url": "/rankings",
+  "h": [
+   "ترتيب أفضل المواهب"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 702,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/organizations",
+  "url": "/organizations",
+  "h": [
+   "إدارة المنشآت الرياضية",
+   "المنشآت المسجلة"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 651,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/sport-id",
+  "url": "/sport-id",
+  "h": [
+   "الهوية الرياضية",
+   "مميزات الهوية الرياضية"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1669,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/club/rawdha",
+  "url": "/club/rawdha",
+  "h": [
+   "نادي الروضة",
+   "اللاعبون النشطون"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 730,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/player/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "url": "/player/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "h": [
+   "OMA"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 581,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/admin",
+  "url": "/coach",
+  "h": [
+   "إدارة فريقك باحترافية عالية"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1173,
+  "cinema": true,
+  "errs": [
+   "500 /api/matches"
+  ]
+ },
+ {
+  "role": "coach",
+  "route": "/scout",
+  "url": "/coach",
+  "h": [
+   "إدارة فريقك باحترافية عالية"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1173,
+  "cinema": true,
+  "errs": [
+   "500 /api/matches"
+  ]
+ },
+ {
+  "role": "scout",
+  "route": "/scout",
+  "url": "/scout",
+  "h": [
+   "اكتشف المواهب بذكاء اصطناعي متقدم"
+  ],
+  "bad": [],
+  "latin": [
+   "Ahmed",
+   "midfielder"
+  ],
+  "len": 937,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/match-report",
+  "url": "/match-report",
+  "h": [
+   "تقرير المباراة",
+   "اللاعبون والمسارات"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1531,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/rankings",
+  "url": "/rankings",
+  "h": [
+   "ترتيب أفضل المواهب"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 702,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/player/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "url": "/player/e58398e7-aab4-4a4a-a1f8-c652dc681137",
+  "h": [
+   "OMA"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 557,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/coach",
+  "url": "/scout",
+  "h": [
+   "اكتشف المواهب بذكاء اصطناعي متقدم"
+  ],
+  "bad": [],
+  "latin": [
+   "Ahmed",
+   "midfielder"
+  ],
+  "len": 937,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/player/dashboard",
+  "url": "/player/dashboard",
+  "h": [
+   "أحمد العربي",
+   "الفيديوهات"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 859,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/player/onboarding",
+  "url": "/player/onboarding",
+  "h": [
+   "مرحباً أحمد",
+   "الرياضة والمركز"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1075,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/player/upload",
+  "url": "/player/upload",
+  "h": [
+   "رفع فيديو"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 694,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/match-report",
+  "url": "/match-report",
+  "h": [
+   "تقرير المباراة",
+   "فريقي"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1452,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/sport-id",
+  "url": "/sport-id",
+  "h": [
+   "الهوية الرياضية",
+   "مميزات الهوية الرياضية"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1634,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/video-analysis",
+  "url": "/video-analysis",
+  "h": [
+   "تحليلات الفيديو",
+   "لا توجد تحليلات بعد"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 630,
+  "cinema": true,
+  "errs": []
+ }
+]

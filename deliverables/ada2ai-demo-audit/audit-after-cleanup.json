@@ -1,0 +1,117 @@
+[
+ {
+  "role": "scout",
+  "route": "/scout",
+  "url": "/scout",
+  "h": [
+   "اكتشف المواهب بذكاء اصطناعي متقدم"
+  ],
+  "bad": [],
+  "latin": [
+   "Ahmed",
+   "midfielder"
+  ],
+  "len": 925,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/rankings",
+  "url": "/rankings",
+  "h": [
+   "ترتيب أفضل المواهب"
+  ],
+  "bad": [],
+  "latin": [
+   "midfielder",
+   "Ahmed",
+   "ALHijji"
+  ],
+  "len": 796,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/player-analysis",
+  "url": "/player-analysis",
+  "h": [
+   "تحليل شامل للاعب",
+   "OMA"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 723,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "scout",
+  "route": "/match-report",
+  "url": "/match-report",
+  "h": [
+   "تقرير المباراة",
+   "اللاعبون والمسارات"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1531,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/coach",
+  "url": "/coach",
+  "h": [
+   "إدارة فريقك باحترافية عالية"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1082,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/coach/workspace",
+  "url": "/coach/workspace",
+  "h": [
+   "مساحة العمل",
+   "تشكيل الفريق"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 1469,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/player-analysis",
+  "url": "/player-analysis",
+  "h": [
+   "تحليل شامل للاعب",
+   "OMA"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 723,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "coach",
+  "route": "/rankings",
+  "url": "/rankings",
+  "h": [
+   "ترتيب أفضل المواهب"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 632,
+  "cinema": true,
+  "errs": []
+ }
+]

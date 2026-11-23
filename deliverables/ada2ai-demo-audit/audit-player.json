@@ -1,0 +1,45 @@
+[
+ {
+  "role": "player",
+  "route": "/player/dashboard",
+  "url": "/player/dashboard",
+  "h": [
+   "أحمد العربي",
+   "الفيديوهات"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 871,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/player/upload",
+  "url": "/player/upload",
+  "h": [
+   "رفع فيديو"
+  ],
+  "bad": [],
+  "latin": [],
+  "len": 706,
+  "cinema": true,
+  "errs": []
+ },
+ {
+  "role": "player",
+  "route": "/sport-id",
+  "url": "/sport-id",
+  "h": [
+   "الهوية الرياضية",
+   "مميزات الهوية الرياضية"
+  ],
+  "bad": [
+   "تعذر"
+  ],
+  "latin": [],
+  "len": 1502,
+  "cinema": true,
+  "errs": []
+ }
+]
